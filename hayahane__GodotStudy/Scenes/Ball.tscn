@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://8wqqmj7covnl"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hncyy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gwyh7"]
+
+[node name="MeshInstance3D" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.268258, 0)
+mesh = SubResource("SphereMesh_hncyy")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+can_sleep = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("SphereShape3D_gwyh7")

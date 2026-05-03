@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3 uid="uid://m485q1bvuvw5"]
+
+[ext_resource type="PlaneMesh" uid="uid://8edabet5n4c7" path="res://Scenes/Model/plane.tres" id="1_yo5wv"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_md6wy"]
+
+[sub_resource type="Sky" id="Sky_b8ap4"]
+sky_material = SubResource("PhysicalSkyMaterial_md6wy")
+process_mode = 1
+
+[sub_resource type="Environment" id="Environment_hjdgb"]
+background_mode = 2
+sky = SubResource("Sky_b8ap4")
+sky_custom_fov = 75.0
+tonemap_mode = 3
+tonemap_exposure = 0.65
+ssil_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.46
+sdfgi_energy = 2.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q3dqb"]
+bounce = 8.14
+
+[sub_resource type="SphereMesh" id="SphereMesh_1g7k7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_icc4l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4uru"]
+albedo_color = Color(0.278431, 0, 0.839216, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vp5y3"]
+size = Vector3(1.9351, 0.0206428, 2.01608)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1jsv2"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hjdgb")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.959594, -0.281387, 0, 0.281387, 0.959594, -0.237814, -0.337061, 2.94468)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.712271, 0.701904, 0, -0.701904, 0.712271, 0.0900385, 2.72338, 2.76989)
+light_energy = 2.639
+shadow_enabled = true
+
+[node name="Ball" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24762, 0)
+physics_material_override = SubResource("PhysicsMaterial_q3dqb")
+gravity_scale = 22.71
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("SphereMesh_1g7k7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_icc4l")
+
+[node name="Plane" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.961182, -0.800741)
+mesh = ExtResource("1_yo5wv")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_p4uru")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.961182, -0.800741)
+shape = SubResource("BoxShape3D_vp5y3")
+
+[node name="Plane2" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0353587, -1.31255, -0.0116183)
+shape = SubResource("BoxShape3D_vp5y3")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Plane2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.27419, 0)
+mesh = SubResource("PlaneMesh_1jsv2")
+skeleton = NodePath("../..")

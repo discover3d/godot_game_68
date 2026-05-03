@@ -1,0 +1,7 @@
+[gd_resource type="PlaneMesh" load_steps=2 format=3 uid="uid://8edabet5n4c7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4uru"]
+albedo_color = Color(0.278431, 0, 0.839216, 1)
+
+[resource]
+material = SubResource("StandardMaterial3D_p4uru")
